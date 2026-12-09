@@ -1,11 +1,11 @@
 ---
 id: TASK-5
 title: Remove GeminiProvider.STYLE_TRANSFER_MODEL default model
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-11-11T15:02:00Z'
-updated_date: '2026-12-09T15:02:29Z'
+updated_date: '2026-12-09T15:03:01Z'
 labels:
   - gemini
   - opus
@@ -25,9 +25,9 @@ CLAUDE.md states there is no default model anywhere because model names go stale
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 GeminiProvider.style_transfer (and Vertex) raises the standard 'model must be specified' ValueError when model is None
-- [ ] #2 STYLE_TRANSFER_MODEL constant is removed and tests updated
-- [ ] #3 CHANGELOG notes the breaking change
+- [x] #1 GeminiProvider.style_transfer (and Vertex) raises the standard 'model must be specified' ValueError when model is None
+- [x] #2 STYLE_TRANSFER_MODEL constant is removed and tests updated
+- [x] #3 CHANGELOG notes the breaking change
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -35,3 +35,15 @@ CLAUDE.md states there is no default model anywhere because model names go stale
 <!-- SECTION:PLAN:BEGIN -->
 1. Remove STYLE_TRANSFER_MODEL; style_transfer validates model like generate (ValueError when None). 2. Update tests and README examples that name the shut-down gemini-3-pro-image-preview. 3. CHANGELOG breaking-change note, CLAUDE.md exception removed. 4. just check.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Vertex inherits style_transfer from GeminiProvider, so it is covered by the same change. README examples and test fixtures now name gemini-3-pro-image (the preview id was shut down 2026-06-25).
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Removed GeminiProvider.STYLE_TRANSFER_MODEL; style_transfer now raises the standard ValueError when model is None (new test), and passes the given model through. CHANGELOG notes the breaking change; CLAUDE.md no longer lists the exception. just check green (ruff, mypy, 633 tests). No live call was made.
+<!-- SECTION:FINAL_SUMMARY:END -->
