@@ -1,5 +1,10 @@
 # Copy to .envrc (gitignored) and fill in your own provider API keys.
 # Then run `direnv allow`, or source this file manually.
-export GOOGLE_API_KEY="your-google-genai-key"
-export OPENAI_API_KEY="your-openai-key"
-export XAI_API_KEY="your-xai-key"
+export GOOGLE_API_KEY=$(gopass show shared/GOOGLE_API_KEY)
+export OPENAI_API_KEY=$(gopass show shared/OPENAI_API_KEY)
+export XAI_API_KEY=$(gopass show shared/GROK_API_KEY)
+export ELEVENLABS_API_KEY=$(gopass show shared/ELEVENLABS_API_KEY)
+export ANTHROPIC_API_KEY=$(gopass show shared/ANTHROPIC_API_KEY)
+export YOUTUBE_CLIENT_ID=$(gopass show shared/YOUTUBE_CLIENT_ID)
+export YOUTUBE_CLIENT_SECRET=$(gopass show shared/YOUTUBE_CLIENT_SECRET)
+export UV_PUBLISH_TOKEN=$(gopass show shared/pypi)
