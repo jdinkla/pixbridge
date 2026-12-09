@@ -1,6 +1,6 @@
 [project]
 name = "pixbridge"
-version = "0.2.3"
+version = "0.2.5"
 description = "Unified multi-provider AI image generation library (Gemini, OpenAI, xAI)"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -45,6 +45,16 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pixbridge"]
+
+[tool.hatch.build.targets.sdist]
+# Hatch puts every non-ignored file into the sdist, untracked ones included.
+# Keep agent and project-management files out of the published package.
+exclude = [
+    "/handover.md",
+    "/backlog",
+    "/.claude",
+    "/uv.lock",
+]
 
 [dependency-groups]
 dev = [

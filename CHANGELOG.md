@@ -4,6 +4,10 @@ All notable changes to pixbridge are documented in this file.
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-09
+
+### Added — GPT Image 2.6
+
 - Add the GPT Image 2.6 `complexity` option (`low`/`medium`/`high`):
   `--complexity` on `pixbridge generate` and `complexity=` on
   `ImageClient.generate_image` / `generate_image_with_references`. Rejected
@@ -11,11 +15,6 @@ All notable changes to pixbridge are documented in this file.
 - Support GPT Image 2.6 Flare and Sunburst (`gpt-image-2.6-flare`,
   `gpt-image-2.6-sunburst`) in generation and reference editing, with the same
   quality levels and size rules as 2.5.
-- Support GPT Image 2.5 Flare and Sunburst, including their 2026-09-08 snapshots,
-  in generation and reference editing. Add model-specific `xhigh` and `max`
-  quality validation and expose all six quality options in the CLI.
-- Enforce OpenAI's total pixel limits (655,360–8,294,400) in size validation.
-- Preserve GPT Image 2 support and the existing low-quality default.
 
 ### Changed — OpenAI: explicit size now wins over aspect ratio (behaviour change)
 
@@ -62,6 +61,14 @@ All notable changes to pixbridge are documented in this file.
   `default_reference_images` is set but the provider does not support reference
   images, instead of silently generating without them (consistent with
   `generate_image_with_references`).
+
+## [0.2.4] - 2026-09-11
+
+- Support GPT Image 2.5 Flare and Sunburst, including their 2026-09-08 snapshots,
+  in generation and reference editing. Add model-specific `xhigh` and `max`
+  quality validation and expose all six quality options in the CLI.
+- Enforce OpenAI's total pixel limits (655,360–8,294,400) in size validation.
+- Preserve GPT Image 2 support and the existing low-quality default.
 
 ## [0.2.3] - 2026-07-12
 
