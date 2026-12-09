@@ -63,12 +63,12 @@ class TestGeminiGenerate:
         )
         provider._client = mock_client
 
-        result = provider.generate(sample_prompt, model="gemini-3-pro-image-preview")
+        result = provider.generate(sample_prompt, model="gemini-3-pro-image")
 
         assert result.image_data == tiny_png_bytes
         assert result.mime_type == "image/png"
         assert result.provider == "gemini"
-        assert result.model == "gemini-3-pro-image-preview"
+        assert result.model == "gemini-3-pro-image"
         mock_client.models.generate_content.assert_called_once()
 
     def test_applies_defaults(self, provider, sample_prompt, tiny_png_bytes):
@@ -78,7 +78,7 @@ class TestGeminiGenerate:
         )
         provider._client = mock_client
 
-        result = provider.generate(sample_prompt, model="gemini-3-pro-image-preview")
+        result = provider.generate(sample_prompt, model="gemini-3-pro-image")
 
         assert result.metadata["size"] == "1K"
         assert result.metadata["aspect_ratio"] == "16:9"
@@ -91,7 +91,7 @@ class TestGeminiGenerate:
         provider._client = mock_client
 
         result = provider.generate(
-            sample_prompt, model="gemini-3-pro-image-preview", size="2K", aspect_ratio="4:3",
+            sample_prompt, model="gemini-3-pro-image", size="2K", aspect_ratio="4:3",
         )
 
         assert result.metadata["size"] == "2K"
@@ -106,7 +106,7 @@ class TestGeminiGenerate:
         )
         provider._client = mock_client
 
-        result = provider.generate(sample_prompt, model="gemini-3-pro-image-preview")
+        result = provider.generate(sample_prompt, model="gemini-3-pro-image")
 
         assert result.image_data == tiny_png_bytes
 
@@ -116,11 +116,11 @@ class TestGeminiGenerate:
         provider._client = mock_client
 
         with pytest.raises(ValueError, match="No image found"):
-            provider.generate(sample_prompt, model="gemini-3-pro-image-preview")
+            provider.generate(sample_prompt, model="gemini-3-pro-image")
 
     def test_invalid_size_raises(self, provider, sample_prompt):
         with pytest.raises(ValueError, match="Invalid size"):
-            provider.generate(sample_prompt, model="gemini-3-pro-image-preview", size="4K")
+            provider.generate(sample_prompt, model="gemini-3-pro-image", size="4K")
 
 
 class TestGeminiGenerateWithReferences:
@@ -138,7 +138,7 @@ class TestGeminiGenerateWithReferences:
         provider._client = mock_client
 
         result = provider.generate_with_references(
-            sample_prompt, model="gemini-3-pro-image-preview", reference_images=[ref1, ref2],
+            sample_prompt, model="gemini-3-pro-image", reference_images=[ref1, ref2],
         )
 
         assert result.provider == "gemini"
@@ -162,7 +162,7 @@ class TestGeminiGenerateWithReferences:
         provider._client = mock_client
 
         result = provider.generate_with_references(
-            sample_prompt, model="gemini-3-pro-image-preview", reference_images=[ref], temperature=0.5,
+            sample_prompt, model="gemini-3-pro-image", reference_images=[ref], temperature=0.5,
         )
 
         assert result.metadata["temperature"] == 0.5
@@ -182,7 +182,7 @@ class TestGeminiGenerateWithReferences:
 
         with caplog.at_level(logging.WARNING, logger="pixbridge.providers.gemini"):
             result = provider.generate_with_references(
-                sample_prompt, model="gemini-3-pro-image-preview", reference_images=refs
+                sample_prompt, model="gemini-3-pro-image", reference_images=refs
             )
 
         # Metadata lists exactly the 6 references actually sent
@@ -209,7 +209,7 @@ class TestGeminiGenerateWithReferences:
 
         with caplog.at_level(logging.WARNING, logger="pixbridge.providers.gemini"):
             result = provider.generate_with_references(
-                sample_prompt, model="gemini-3-pro-image-preview", reference_images=refs
+                sample_prompt, model="gemini-3-pro-image", reference_images=refs
             )
 
         assert result.metadata["reference_images"] == [str(p) for p in refs]
@@ -226,7 +226,7 @@ class TestGeminiGenerateWithReferences:
         with pytest.raises(FileNotFoundError, match="Reference image not found"):
             provider.generate_with_references(
                 sample_prompt,
-                model="gemini-3-pro-image-preview",
+                model="gemini-3-pro-image",
                 reference_images=[existing, nonexistent],
             )
 
@@ -246,7 +246,7 @@ class TestGeminiGenerateWithReferences:
 
         with pytest.raises(FileNotFoundError, match=r"missing\.png"):
             provider.generate_with_references(
-                sample_prompt, model="gemini-3-pro-image-preview", reference_images=refs
+                sample_prompt, model="gemini-3-pro-image", reference_images=refs
             )
 
         mock_client.models.generate_content.assert_not_called()
@@ -261,7 +261,7 @@ class TestGeminiGenerateWithReferences:
 
         with pytest.raises(ValueError, match="No image found"):
             provider.generate_with_references(
-                sample_prompt, model="gemini-3-pro-image-preview", reference_images=[ref],
+                sample_prompt, model="gemini-3-pro-image", reference_images=[ref],
             )
 
 
@@ -276,14 +276,16 @@ class TestGeminiStyleTransfer:
         )
         provider._client = mock_client
 
-        result = provider.style_transfer(input_image, "watercolor style")
+        result = provider.style_transfer(
+            input_image, "watercolor style", model="gemini-3-pro-image"
+        )
 
         assert result.provider == "gemini"
         assert result.metadata["style_transfer"] is True
         assert result.metadata["input_image"] == str(input_image)
         mock_client.models.generate_content.assert_called_once()
 
-    def test_uses_style_transfer_model(self, provider, tiny_png_bytes, tmp_path):
+    def test_uses_the_given_model(self, provider, tiny_png_bytes, tmp_path):
         input_image = tmp_path / "input.png"
         Image.new("RGB", (10, 10)).save(input_image)
 
@@ -293,9 +295,19 @@ class TestGeminiStyleTransfer:
         )
         provider._client = mock_client
 
-        result = provider.style_transfer(input_image, "style")
+        result = provider.style_transfer(input_image, "style", model="some-model")
 
-        assert result.model == "gemini-3-pro-image-preview"
+        assert result.model == "some-model"
+        assert mock_client.models.generate_content.call_args.kwargs["model"] == "some-model"
+
+    def test_without_model_raises(self, provider, tmp_path):
+        input_image = tmp_path / "input.png"
+        Image.new("RGB", (10, 10)).save(input_image)
+        provider._client = MagicMock()
+
+        with pytest.raises(ValueError, match="model must be specified"):
+            provider.style_transfer(input_image, "style")
+        provider._client.models.generate_content.assert_not_called()
 
     def test_no_image_in_response_raises(self, provider, tmp_path):
         input_image = tmp_path / "input.png"
@@ -306,7 +318,7 @@ class TestGeminiStyleTransfer:
         provider._client = mock_client
 
         with pytest.raises(ValueError, match="No image found"):
-            provider.style_transfer(input_image, "style")
+            provider.style_transfer(input_image, "style", model="gemini-3-pro-image")
 
 
 class TestGeminiGetClient:

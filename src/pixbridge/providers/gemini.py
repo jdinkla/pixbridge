@@ -89,8 +89,6 @@ class GeminiProvider(BaseImageProvider):
     def name(self) -> str:
         return "gemini"
 
-    STYLE_TRANSFER_MODEL = "gemini-3-pro-image-preview"
-
     @property
     def capabilities(self) -> ProviderCapabilities:
         return GEMINI_CAPABILITIES
@@ -274,7 +272,7 @@ class GeminiProvider(BaseImageProvider):
         Args:
             input_image: Path to the input image file.
             style_prompt: Text describing the desired visual style.
-            model: Gemini model to use (default: gemini-3-pro-image-preview).
+            model: Gemini model to use. Required; there is no default.
             size: Size preset (1K, 2K).
             aspect_ratio: Aspect ratio for the output.
 
@@ -282,11 +280,11 @@ class GeminiProvider(BaseImageProvider):
             GenerationResult with the styled image.
         """
         caps = self.capabilities
-        model = model or self.STYLE_TRANSFER_MODEL
         size = size or caps.default_size
         aspect_ratio = aspect_ratio or caps.default_aspect_ratio
 
         self.validate_params(model=model, size=size, aspect_ratio=aspect_ratio)
+        assert model is not None  # narrowed: validate_params raises when None
 
         # Load input image as PIL Image (the SDK handles conversion)
         pil_image = Image.open(input_image)

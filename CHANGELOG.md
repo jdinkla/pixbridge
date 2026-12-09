@@ -4,6 +4,14 @@ All notable changes to pixbridge are documented in this file.
 
 ## [Unreleased]
 
+### Changed — Gemini style transfer requires a model (breaking)
+
+- `GeminiProvider.style_transfer` (and Vertex) no longer falls back to a
+  built-in model when `model` is omitted; it raises the same `ValueError` as
+  generation. The fallback was `gemini-3-pro-image-preview`, which Google shut
+  down on 2026-06-25, so callers relying on it were already failing at the API.
+  The CLI has always required `--model`.
+
 ## [0.2.5] - 2026-12-09
 
 ### Added — GPT Image 2.6

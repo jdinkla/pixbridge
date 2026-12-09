@@ -26,9 +26,9 @@ uv sync
 
 ```bash
 pixbridge providers                          # List available providers
-pixbridge generate prompt.yaml --model gemini-3-pro-image-preview
-pixbridge style-transfer img.png --style anime-dark --model gemini-3-pro-image-preview
-pixbridge consistency-check anime-dark -n 5 --model gemini-3-pro-image-preview
+pixbridge generate prompt.yaml --model gemini-3-pro-image
+pixbridge style-transfer img.png --style anime-dark --model gemini-3-pro-image
+pixbridge consistency-check anime-dark -n 5 --model gemini-3-pro-image
 pixbridge check output/                      # Check image integrity
 
 # --model is required on generate / style-transfer / consistency-check —
@@ -50,7 +50,7 @@ prompt = ImagePrompt(
     ),
 )
 path = client.generate_image(
-    prompt, output_dir="output", model="gemini-3-pro-image-preview"
+    prompt, output_dir="output", model="gemini-3-pro-image"
 )  # model is required — there is no default
 ```
 
@@ -58,7 +58,7 @@ path = client.generate_image(
 
 | Provider | Models | Style Transfer | Reference Images |
 |----------|--------|:-:|:-:|
-| Gemini | gemini-3-pro-image-preview | yes | yes |
+| Gemini | gemini-3-pro-image | yes | yes |
 | OpenAI | gpt-image-2, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6-flare, gpt-image-2.6-sunburst | yes | yes |
 | xAI | grok-imagine-image | no | no |
 
