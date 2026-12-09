@@ -4,6 +4,8 @@ All notable changes to pixbridge are documented in this file.
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-09
+
 ### Changed — Gemini style transfer requires a model (breaking)
 
 - `GeminiProvider.style_transfer` (and Vertex) no longer falls back to a
