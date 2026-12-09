@@ -16,7 +16,7 @@ from typing import TypedDict
 
 from PIL import Image
 
-VISION_MODEL = "claude-sonnet-4-6"
+VISION_MODEL = "claude-haiku-5-5"
 MAX_EDGE_PX = 512
 
 
