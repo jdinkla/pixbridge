@@ -4,6 +4,11 @@ All notable changes to pixbridge are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- OpenAI: requests now ask for an opaque background. With the API default (`auto`)
+  the GPT Image models sometimes returned a PNG with see-through areas.
+
 ## [0.2.7] - 2026-12-25
 
 ### Changed

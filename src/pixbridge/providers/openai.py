@@ -64,6 +64,10 @@ OPENAI_IMAGE_26_MODELS = (
 # Models that accept the `xhigh` and `max` quality levels.
 _OPENAI_EXTENDED_QUALITY_MODELS = (*OPENAI_IMAGE_25_MODELS, *OPENAI_IMAGE_26_MODELS)
 
+# Sent with every request. The API default ("auto") lets the model return a PNG
+# with see-through areas, although the prompt never asked for one.
+_OPENAI_BACKGROUND: Literal["opaque"] = "opaque"
+
 # Recommended sizes — surfaced via ProviderCapabilities.sizes for docs and
 # autocompletion. Any rule-conformant WxH is accepted; this list is illustrative.
 _OPENAI_RECOMMENDED_SIZES = [
@@ -435,6 +439,7 @@ class OpenAIProvider(BaseImageProvider):
             prompt=prompt.full_prompt,
             size=cast("Any", size),
             quality=cast("Any", quality),  # Validated above; older SDK enums omit xhigh/max.
+            background=_OPENAI_BACKGROUND,
             n=1,
             **extra_kwargs,
         )
@@ -580,6 +585,7 @@ class OpenAIProvider(BaseImageProvider):
                 prompt=prompt_text,
                 size=cast("Any", size),
                 quality=cast("Any", quality),  # Validated above; older SDK enums omit xhigh/max.
+                background=_OPENAI_BACKGROUND,
                 n=1,
                 **extra_kwargs,
             )

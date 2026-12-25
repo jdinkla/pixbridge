@@ -282,6 +282,17 @@ class TestOpenAIGenerate:
         assert result.mime_type == "image/webp"
         assert result.metadata["output_format"] == "webp"
 
+    def test_asks_for_an_opaque_background(self, provider, sample_prompt, tiny_png_bytes):
+        mock_client = MagicMock()
+        mock_client.images.generate.return_value = _make_openai_response(
+            b64_json=base64.b64encode(tiny_png_bytes).decode("ascii"),
+        )
+        provider._client = mock_client
+
+        provider.generate(sample_prompt, model="gpt-image-2.6-sunburst")
+
+        assert mock_client.images.generate.call_args[1]["background"] == "opaque"
+
     def test_jpg_normalized_to_jpeg(self, provider, sample_prompt, tiny_png_bytes):
         encoded = base64.b64encode(tiny_png_bytes).decode("ascii")
         mock_client = MagicMock()
@@ -338,6 +349,7 @@ class TestOpenAIGenerateWithReferences:
         # `image` should be a list of file handles, one per reference
         assert isinstance(call_kwargs["image"], list)
         assert len(call_kwargs["image"]) == 2
+        assert call_kwargs["background"] == "opaque"
         assert result.metadata["reference_images"] == [str(ref1), str(ref2)]
 
     def test_missing_reference_raises(self, provider, sample_prompt, tmp_path):
