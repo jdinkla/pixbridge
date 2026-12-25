@@ -4,6 +4,8 @@ All notable changes to pixbridge are documented in this file.
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-26
+
 ### Fixed
 
 - OpenAI: requests now ask for an opaque background. With the API default (`auto`)
