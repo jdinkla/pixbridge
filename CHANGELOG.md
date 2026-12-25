@@ -4,6 +4,8 @@ All notable changes to pixbridge are documented in this file.
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-25
+
 ### Changed
 
 - Gemini and Vertex accept up to 14 reference images per request, the limit Google
