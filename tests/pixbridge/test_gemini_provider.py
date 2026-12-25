@@ -167,11 +167,11 @@ class TestGeminiGenerateWithReferences:
 
         assert result.metadata["temperature"] == 0.5
 
-    def test_caps_at_six_references_with_warning(
+    def test_caps_references_with_warning(
         self, provider, sample_prompt, tiny_png_bytes, tmp_path, caplog
     ):
         refs = []
-        for i in range(8):
+        for i in range(16):
             ref = tmp_path / f"ref{i}.png"
             Image.new("RGB", (10, 10)).save(ref)
             refs.append(ref)
@@ -185,20 +185,20 @@ class TestGeminiGenerateWithReferences:
                 sample_prompt, model="gemini-3-pro-image", reference_images=refs
             )
 
-        # Metadata lists exactly the 6 references actually sent
-        assert result.metadata["reference_images"] == [str(p) for p in refs[:6]]
-        # 6 PIL images + 1 text prompt
+        # Metadata lists exactly the 14 references actually sent
+        assert result.metadata["reference_images"] == [str(p) for p in refs[:14]]
+        # 14 PIL images + 1 text prompt
         contents = mock_client.models.generate_content.call_args[1]["contents"]
-        assert len(contents) == 7
+        assert len(contents) == 15
         warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
         assert len(warnings) == 1
-        assert "first 6 of 8" in warnings[0].getMessage()
+        assert "first 14 of 16" in warnings[0].getMessage()
 
-    def test_no_warning_at_six_references(
+    def test_no_warning_at_the_reference_limit(
         self, provider, sample_prompt, tiny_png_bytes, tmp_path, caplog
     ):
         refs = []
-        for i in range(6):
+        for i in range(14):
             ref = tmp_path / f"ref{i}.png"
             Image.new("RGB", (10, 10)).save(ref)
             refs.append(ref)

@@ -4,6 +4,11 @@ All notable changes to pixbridge are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Gemini and Vertex accept up to 14 reference images per request, the limit Google
+  documents for Nano Banana 3, instead of 6. Extras are still dropped with a warning.
+
 ## [0.2.6] - 2026-12-09
 
 ### Changed — Gemini style transfer requires a model (breaking)

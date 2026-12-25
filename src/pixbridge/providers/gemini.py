@@ -15,8 +15,9 @@ from .base import BaseImageProvider, GenerationResult, ProviderCapabilities
 logger = logging.getLogger(__name__)
 
 #: Maximum number of reference images sent per request; extras are dropped
-#: with a warning.
-MAX_REFERENCE_IMAGES = 6
+#: with a warning. 14 is what Google documents for Nano Banana 3:
+#: https://ai.google.dev/gemini-api/docs/image-generation
+MAX_REFERENCE_IMAGES = 14
 
 
 def _extract_image_part(
@@ -181,8 +182,8 @@ class GeminiProvider(BaseImageProvider):
         Args:
             prompt: The ImagePrompt containing the full prompt.
             reference_images: Paths to reference sheet images. Every path must
-                exist. Only the first 6 are sent; extras are dropped with a
-                logged warning.
+                exist. Only the first ``MAX_REFERENCE_IMAGES`` are sent; extras
+                are dropped with a logged warning.
             model: Gemini model to use.
             size: Size preset (1K, 2K).
             aspect_ratio: Aspect ratio for the output.
@@ -213,7 +214,6 @@ class GeminiProvider(BaseImageProvider):
             if not ref_path.exists():
                 raise FileNotFoundError(f"Reference image not found: {ref_path}")
 
-        # Cap at MAX_REFERENCE_IMAGES for optimal identity focus.
         sent_refs = [Path(ref) for ref in reference_images[:MAX_REFERENCE_IMAGES]]
         if len(reference_images) > MAX_REFERENCE_IMAGES:
             logger.warning(
